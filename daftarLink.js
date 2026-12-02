@@ -79,4 +79,5 @@ daftarLink = [['https://swrdfgd.github.io/RandomEnglishWords/','<img width="30px
 	['https://cointoshi.top/?ref=RZXGWOKDXO','<img width="30px" height="auto" src="https://swrdfgd.github.io/KiankoLand/bitcoin.png"/> Free Crypto'],
 	['https://timebucks.com/?refID=230175427','💰 Get Paid for Simple Tasks'],
 	['https://faucetpaymy.com/?ref=15968','<img width="30px" height="auto" src="https://swrdfgd.github.io/KiankoLand/bitcoin.png"/> Free Crypto'],
+	['https://luckywatch.pro/u/otkun','💰 Watch Videos and Make Money'],
 	];
