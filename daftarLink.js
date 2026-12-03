@@ -80,4 +80,5 @@ daftarLink = [['https://swrdfgd.github.io/RandomEnglishWords/','<img width="30px
 	['https://timebucks.com/?refID=230175427','💰 Get Paid for Simple Tasks'],
 	['https://faucetpaymy.com/?ref=15968','<img width="30px" height="auto" src="https://swrdfgd.github.io/KiankoLand/bitcoin.png"/> Free Crypto'],
 	['https://luckywatch.pro/u/otkun','💰 Watch Videos and Make Money'],
+	['https://exclick.pro/?i=758019','💰 Passive Income and Instant Payments'],
 	];
