@@ -58,7 +58,7 @@ body {
   z-index: 2;
 }
 
-/* Zone 1: Dark Obsidian Pane (Title & Daily Seed) */
+/* Zone 1: Dark Obsidian Pane */
 .zwei-left {
   background-color: var(--pane-dark);
   padding: clamp(1.5rem, 4vw, 2.25rem);
@@ -92,25 +92,14 @@ body {
 }
 
 .zwei-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border-dark);
 }
 
-.zwei-meta-label {
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+.zwei-note {
+  font-size: 0.84rem;
+  line-height: 1.55;
   color: var(--ink-muted-dark);
-}
-
-.zwei-seed {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.88rem;
-  color: var(--accent);
-  letter-spacing: 0.04em;
 }
 
 /* Zone 2: Light Ivory Pane (Daily Clue Output) */
