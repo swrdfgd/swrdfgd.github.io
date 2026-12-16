@@ -1,4 +1,4 @@
-const API_URL = 'https://whoami-api-beta.vercel.app/api/whoami';
+const API_URL = 'https://whoami-api.vercel.app/api/whoami';
 
 function injectHtml(container, htmlString) {
   container.innerHTML = htmlString;
@@ -14,14 +14,12 @@ function injectHtml(container, htmlString) {
 
 async function loadIdentity() {
   const panelEl = document.getElementById('clue-panel');
-  const seedEl = document.getElementById('seed-tag');
 
   try {
     const response = await fetch(API_URL);
     if (!response.ok) throw new Error('Request failed');
 
     const data = await response.json();
-    seedEl.textContent = data.seed || '---- -- --';
     panelEl.innerHTML = '';
 
     if (!Array.isArray(data.clues) || data.clues.length === 0) {
@@ -56,7 +54,6 @@ async function loadIdentity() {
       panelEl.appendChild(block);
     });
   } catch (err) {
-    seedEl.textContent = 'OFFLINE';
     panelEl.innerHTML = `
       <div class="clue-item">
         <span class="clue-label">ERROR</span>
