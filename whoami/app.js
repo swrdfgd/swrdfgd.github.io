@@ -1,4 +1,4 @@
-const API_URL = 'https://whoami-api.vercel.app/api/whoami';
+const API_URL = 'https://whoami-api-beta.vercel.app/api/whoami';
 
 function injectHtml(container, htmlString) {
   container.innerHTML = htmlString;
