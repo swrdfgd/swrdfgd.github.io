@@ -59,26 +59,90 @@
 			position: relative;
 		}
 
-		/* Tombol Dark Mode */
-		.theme-toggle {
+		/* Navigasi Atas & Tombol Dark Mode */
+		.top-bar {
 			position: absolute;
 			top: 10px;
 			right: 20px;
+			display: flex;
+			justify-content: flex-end;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 10px;
+			z-index: 1100;
+		}
+
+		.top-btn,
+		.theme-toggle {
 			background-color: var(--card-bg);
 			color: var(--accent-color);
 			border: 1px solid var(--border-color);
 			padding: 8px 16px;
 			border-radius: 20px;
 			cursor: pointer;
+			font-family: inherit;
 			font-weight: bold;
 			font-size: 0.9rem;
+			text-decoration: none;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
 			transition: all 0.3s ease;
 			box-shadow: 0 2px 5px var(--shadow-color);
 		}
 
+		.top-btn:hover,
 		.theme-toggle:hover {
 			background-color: var(--card-hover);
 			transform: translateY(-2px);
+		}
+
+		/* Dropdown Donate */
+		.dropdown {
+			position: relative;
+			display: inline-block;
+			padding-bottom: 8px;
+			margin-bottom: -8px;
+		}
+
+		.dropdown-menu {
+			display: none;
+			position: absolute;
+			right: 0;
+			top: 100%;
+			min-width: 160px;
+			background-color: var(--card-bg);
+			border: 1px solid var(--border-color);
+			border-radius: 12px;
+			box-shadow: 0 10px 15px -3px var(--shadow-color);
+			overflow: hidden;
+			z-index: 1200;
+		}
+
+		.dropdown.open .dropdown-menu,
+		.dropdown:hover .dropdown-menu {
+			display: block;
+		}
+
+		.dropdown-menu a {
+			display: block;
+			width: 100%;
+			padding: 10px 16px;
+			color: var(--text-color);
+			text-decoration: none;
+			font-size: 0.9rem;
+			font-weight: 600;
+			border-bottom: 1px solid var(--border-color);
+			transition: background-color 0.2s ease, color 0.2s ease;
+		}
+
+		.dropdown-menu a:last-child {
+			border-bottom: none;
+		}
+
+		.dropdown-menu a:hover {
+			background-color: var(--card-hover);
+			color: var(--accent-color);
 		}
 
 		/* Bagian Header / Profile */
@@ -232,8 +296,9 @@
 		@media (max-width: 600px) {
 			h1 { font-size: 2.5rem; }
 			.about { font-size: 1rem; }
-			.container { padding: 40px 10px 30px 10px; }
-			.theme-toggle { top: 5px; right: 10px; font-size: 0.8rem; }
+			.container { padding: 48px 10px 30px 10px; }
+			.top-bar { top: 5px; right: 10px; gap: 6px; }
+			.top-btn, .theme-toggle { font-size: 0.8rem; padding: 6px 12px; }
 		}
 		/* --- CSS UNTUK GANTI TEKS PERKENALAN --- */
 		/* Sembunyikan teks void secara default (saat light mode) */
@@ -281,7 +346,19 @@
 </head>
 <body>
     <div class="container">
+		<nav class="top-bar">
+		<a href="https://swrdfgd.github.io/whoami/" class="top-btn" target="_blank" rel="noopener noreferrer">About Me</a>
+
+		<div class="dropdown" id="donateDropdown">
+			<button type="button" id="donateBtn" class="top-btn" aria-expanded="false">Donate ▾</button>
+			<div class="dropdown-menu">
+				<a href="https://ko-fi.com/maplesword" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+				<a href="https://saweria.co/kindknow" target="_blank" rel="noopener noreferrer">Saweria</a>
+			</div>
+		</div>
+
 		<button id="darkModeToggle" class="theme-toggle">🌙 Dark Mode</button>
+	</nav>
         <!-- Bagian Perkenalan -->
         <header>
 			<img src="icon.png" alt="icon" />
@@ -633,6 +710,21 @@
             localStorage.setItem('theme', 'light');
         }
     });
+	const donateDropdown = document.getElementById('donateDropdown');
+	const donateBtn = document.getElementById('donateBtn');
+
+	donateBtn.addEventListener('click', (e) => {
+		e.stopPropagation();
+		const isOpen = donateDropdown.classList.toggle('open');
+		donateBtn.setAttribute('aria-expanded', isOpen);
+	});
+
+	document.addEventListener('click', (e) => {
+		if (!donateDropdown.contains(e.target)) {
+			donateDropdown.classList.remove('open');
+			donateBtn.setAttribute('aria-expanded', 'false');
+		}
+	});
 </script>
 
 <script>
